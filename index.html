@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-black">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agents on Shift | Sooezy Academy</title>
+  <meta name="description" content="Sooezy Academy presents Agents on Shift - A high-tech cyber operations masterclass where autonomous AI agents resolve live production crises in real-time.">
+
+  <!-- Google Fonts: Space Grotesk (Modern Cyber-Tech Headings) & JetBrains Mono (Technical Tags/Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            neon: {
+              DEFAULT: '#00FF00',
+              500: '#00FF00',
+              400: '#33FF33',
+              glow: 'rgba(0, 255, 0, 0.4)',
+            },
+            cyber: {
+              black: '#000000',
+              card: '#0A0A0A',
+              surface: '#111111',
+              panel: '#161616',
+              border: '#222222',
+            }
+          },
+          boxShadow: {
+            'neon-sm': '0 0 10px rgba(0, 255, 0, 0.35)',
+            'neon': '0 0 25px rgba(0, 255, 0, 0.45)',
+            'neon-lg': '0 0 50px rgba(0, 255, 0, 0.65)',
+            'neon-card': '0 10px 30px -10px rgba(0, 255, 0, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Technical Cyber Grid Background */
+    .cyber-grid {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+
+    /* Cyber Scanline Overlay */
+    .scanlines {
+      background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0, 255, 0, 0.02) 50%,
+        rgba(0, 255, 0, 0.02)
+      );
+      background-size: 100% 4px;
+    }
+  </style>
+</head>
+<body class="bg-black text-white font-sans antialiased min-h-screen selection:bg-neon selection:text-black scanlines flex flex-col">
+
+  <!-- 1. Navbar -->
+  <header class="w-full flex items-center justify-between px-6 py-4 border-b border-white/10 bg-black sticky top-0 z-50 backdrop-blur-md bg-black/90">
+    
+    <!-- 1. SOL KISIM: Logo (Asla küçülmemesi için shrink-0) -->
+    <a href="#" class="shrink-0 focus:outline-none">
+      <img src="./assets/logo.png" alt="Sooezy Academy" style="height: 65px; width: auto;" class="object-contain hover:opacity-80 transition-opacity duration-300">
+    </a>
+
+    <!-- 2. ORTA KISIM: Menü Linkleri -->
+    <nav class="hidden lg:flex items-center gap-8 text-sm font-mono text-gray-300">
+      <a href="#hero-section" class="hover:text-white transition-colors">OVERVIEW</a>
+      <a href="#episode-archive" class="hover:text-white transition-colors">EPISODES</a>
+    </nav>
+
+    <!-- 3. SAĞ KISIM: Durum Bildirimi ve Buton -->
+    <div class="flex items-center gap-4 shrink-0">
+      <!-- Node Status -->
+      <span class="hidden md:flex items-center gap-2 text-xs font-mono text-[#00FF00] border border-[#00FF00]/40 px-3 py-1.5 rounded bg-[#00FF00]/10">
+        <span class="w-2 h-2 rounded-full bg-[#00FF00] animate-pulse"></span>
+        NODE.STATUS: LIVE_BROADCAST
+      </span>
+      <!-- Join Waitlist Butonu (pointing to #waitlist) -->
+      <a href="#waitlist" class="bg-[#00FF00] text-black font-bold font-mono px-6 py-2.5 rounded shadow-[0_0_15px_rgba(0,255,0,0.3)] hover:shadow-[0_0_25px_rgba(0,255,0,0.6)] transition-all">
+        JOIN WAITLIST →
+      </a>
+    </div>
+
+  </header>
+
+  <!-- 2. Hero Section (2 Columns) -->
+  <section id="hero-section" class="relative pt-12 pb-20 md:pt-16 md:pb-28 cyber-grid border-b border-cyber-border overflow-hidden">
+    <!-- Ambient Neon Glow -->
+    <div class="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-neon/15 blur-[160px] rounded-full pointer-events-none -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- 2-Column Grid Container -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- LEFT COLUMN: Badge, Headline, Description, 2x2 Grid, CTA Button -->
+        <div class="lg:col-span-7 flex flex-col justify-center text-left">
+          
+          <!-- "AUTONOMOUS OPS WAR ROOM" Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neon/10 border border-neon/30 text-neon font-mono text-xs font-bold mb-6 w-fit shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-neon animate-pulse"></span>
+            <span>AUTONOMOUS OPS WAR ROOM // 2026</span>
+          </div>
+
+          <!-- Massive Headline: "Agents on Shift" -->
+          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold font-sans tracking-tight text-white leading-tight mb-4">
+            Agents on Shift
+          </h1>
+
+          <!-- Short Description -->
+          <p class="text-sm sm:text-base text-gray-300 font-normal leading-relaxed mb-8 max-w-2xl font-sans">
+            When production systems fail and SLAs are breached, autonomous AI agents step in. Watch real-time incident triage, automated AST code repairs, MS SQL shard healing, and zero-day threat containment live on Zoom.
+          </p>
+
+          <!-- 2x2 "// CRISIS SCENARIO MATRIX" Grid of Dark Text-Only Cards -->
+          <div class="mb-8 font-mono">
+            <div class="flex items-center justify-between mb-3 text-xs text-gray-400">
+              <span class="text-neon font-bold uppercase tracking-widest">// CRISIS SCENARIO MATRIX</span>
+              <span class="text-gray-500 text-[11px]">[4 ACTIVE THREATS]</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              
+              <!-- Crisis Box 1 (Text-Only) -->
+              <div class="bg-cyber-card p-4 rounded-xl border border-cyber-border hover:border-neon transition-all flex items-start gap-3 group">
+                <div class="mt-1 flex-shrink-0">
+                  <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-neon shadow-[0_0_8px_#00FF00]"></span>
+                  </span>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between text-xs mb-0.5">
+                    <span class="text-neon font-bold uppercase">System Offline</span>
+                    <span class="text-gray-500 text-[10px]">SCENARIO 01</span>
+                  </div>
+                  <h4 class="text-xs sm:text-sm font-bold text-white group-hover:text-neon transition-colors font-sans">
+                    DOM Hydration Collapse
+                  </h4>
+                  <p class="text-[11px] text-gray-400 mt-0.5 font-sans">
+                    Frontend rendering race condition under 100k req/s.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Crisis Box 2 (Text-Only) -->
+              <div class="bg-cyber-card p-4 rounded-xl border border-cyber-border hover:border-neon transition-all flex items-start gap-3 group">
+                <div class="mt-1 flex-shrink-0">
+                  <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-neon shadow-[0_0_8px_#00FF00]"></span>
+                  </span>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between text-xs mb-0.5">
+                    <span class="text-neon font-bold uppercase">System Offline</span>
+                    <span class="text-gray-500 text-[10px]">SCENARIO 02</span>
+                  </div>
+                  <h4 class="text-xs sm:text-sm font-bold text-white group-hover:text-neon transition-colors font-sans">
+                    MS SQL Lock Escalation
+                  </h4>
+                  <p class="text-[11px] text-gray-400 mt-0.5 font-sans">
+                    Distributed shard deadlocks freezing transaction logs.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Crisis Box 3 (Text-Only) -->
+              <div class="bg-cyber-card p-4 rounded-xl border border-cyber-border hover:border-neon transition-all flex items-start gap-3 group">
+                <div class="mt-1 flex-shrink-0">
+                  <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-neon shadow-[0_0_8px_#00FF00]"></span>
+                  </span>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between text-xs mb-0.5">
+                    <span class="text-neon font-bold uppercase">System Offline</span>
+                    <span class="text-gray-500 text-[10px]">SCENARIO 03</span>
+                  </div>
+                  <h4 class="text-xs sm:text-sm font-bold text-white group-hover:text-neon transition-colors font-sans">
+                    Zero-Day Kernel Escape
+                  </h4>
+                  <p class="text-[11px] text-gray-400 mt-0.5 font-sans">
+                    Privilege escalation attacking host Kubernetes nodes.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Crisis Box 4 (Text-Only) -->
+              <div class="bg-cyber-card p-4 rounded-xl border border-cyber-border hover:border-neon transition-all flex items-start gap-3 group">
+                <div class="mt-1 flex-shrink-0">
+                  <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-neon shadow-[0_0_8px_#00FF00]"></span>
+                  </span>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between text-xs mb-0.5">
+                    <span class="text-neon font-bold uppercase">System Offline</span>
+                    <span class="text-gray-500 text-[10px]">SCENARIO 04</span>
+                  </div>
+                  <h4 class="text-xs sm:text-sm font-bold text-white group-hover:text-neon transition-colors font-sans">
+                    Gateway Latency Spike
+                  </h4>
+                  <p class="text-[11px] text-gray-400 mt-0.5 font-sans">
+                    Cascading API circuit failures causing SLA breaches.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Neon Green "CLAIM FREE ZOOM SEAT" Button (points to #waitlist) -->
+          <div class="flex flex-col sm:flex-row items-center gap-4 font-mono">
+            <a href="#waitlist" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-neon text-black font-bold text-sm uppercase tracking-wider shadow-neon hover:bg-white hover:shadow-neon-lg active:scale-95 transition-all duration-150">
+              <span>CLAIM FREE ZOOM SEAT</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </a>
+            <a href="#episode-archive" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-cyber-surface text-gray-300 hover:text-white border border-cyber-border hover:border-neon text-sm uppercase tracking-wider transition-all">
+              <span class="text-neon">&gt;&gt;</span>
+              <span>Episode Archive</span>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: ONLY the raw standalone image (NO card, NO border, NO frame) -->
+        <div class="lg:col-span-5 flex items-center justify-center">
+          <img src="./assets/ajanPerry.png" alt="Agent Perry" class="w-full max-w-md mx-auto object-contain">
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- The Simulation Protocol: 3-Column Information Banner -->
+  <section id="simulation-protocol" class="bg-cyber-surface border-b border-cyber-border py-16 font-mono relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Centered Headings -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-neon mb-2 inline-block px-3 py-1 rounded bg-neon/10 border border-neon/30">
+          AGENTIC AI · LIVE CRISIS RESOLUTION
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-3 font-sans">
+          What to Expect on Shift
+        </h2>
+        <img src="./assets/ajanP.png" alt="Agent P" class="w-32 h-32 mx-auto object-contain my-4">
+      </div>
+
+      <!-- 3-Column Grid for the Text: Clean single-heading cards with no numbers or secondary subtitles -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        
+        <!-- Column 1 (DURATION) -->
+        <div class="bg-black p-6 sm:p-8 rounded-2xl border border-cyber-border hover:border-neon transition-all flex flex-col justify-between group shadow-sm">
+          <div>
+            <h3 class="text-xl font-bold text-white font-mono uppercase tracking-wider mb-3 group-hover:text-neon transition-colors">
+              DURATION
+            </h3>
+            <p class="text-gray-300 text-sm leading-relaxed font-normal font-sans">
+              45-minute live simulation + Broadcast live on Zoom.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-cyber-border flex items-center gap-2 text-xs text-gray-500 font-mono">
+            <span class="w-1.5 h-1.5 rounded-full bg-neon"></span>
+            <span>ZOOM BROADCAST LINK PROVIDED</span>
+          </div>
+        </div>
+
+        <!-- Column 2 (FORMAT) -->
+        <div class="bg-black p-6 sm:p-8 rounded-2xl border border-cyber-border hover:border-neon transition-all flex flex-col justify-between group shadow-sm">
+          <div>
+            <h3 class="text-xl font-bold text-white font-mono uppercase tracking-wider mb-3 group-hover:text-neon transition-colors">
+              FORMAT
+            </h3>
+            <p class="text-gray-300 text-sm leading-relaxed font-normal font-sans">
+              Led by 20+ year experienced Computer Engineer Gökhan Tenekecioğlu. Real production failures resolved live from scratch using Agentic AI.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-cyber-border flex items-center gap-2 text-xs text-gray-500 font-mono">
+            <span class="w-1.5 h-1.5 rounded-full bg-neon"></span>
+            <span>ZERO-CODE AGENTIC PIPELINES</span>
+          </div>
+        </div>
+
+        <!-- Column 3 (AUDIENCE) -->
+        <div class="bg-black p-6 sm:p-8 rounded-2xl border border-cyber-border hover:border-neon transition-all flex flex-col justify-between group shadow-sm">
+          <div>
+            <h3 class="text-xl font-bold text-white font-mono uppercase tracking-wider mb-3 group-hover:text-neon transition-colors">
+              AUDIENCE
+            </h3>
+            <p class="text-gray-300 text-sm leading-relaxed font-normal font-sans">
+              Engineers, tech professionals, and anyone interested in learning about technology and AI. 100% Free
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-cyber-border flex items-center gap-2 text-xs text-gray-500 font-mono">
+            <span class="w-1.5 h-1.5 rounded-full bg-neon"></span>
+            <span>OPEN ADMISSION UPON REGISTRATION</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. Episode Archive (3-Column Grid, Strictly Text-Based Cards, NO images) -->
+  <section id="episode-archive" class="py-24 bg-black relative border-b border-cyber-border">
+    <!-- Ambient glow -->
+    <div class="absolute top-1/3 right-0 w-80 h-80 bg-neon/5 blur-[140px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Section Header (Strictly Center-Aligned with text-center, items-center, mx-auto) -->
+      <div class="text-center max-w-3xl mx-auto mb-16 flex flex-col items-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-neon/10 border border-neon/30 text-neon text-xs font-mono font-bold uppercase tracking-widest mb-4">
+          <span class="w-2 h-2 rounded-full bg-neon animate-pulse"></span>
+          <span>EPISODE ARCHIVE // 03 WEBINARS</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight font-sans">
+          WEBINARS SCHEDULE
+        </h2>
+        <p class="text-gray-400 mt-3 text-base sm:text-lg font-normal font-sans max-w-2xl mx-auto text-center">
+          Three deep-dive engineering masterclasses. Witness each autonomous agent diagnose, mitigate, and resolve production-grade failures.
+        </p>
+      </div>
+
+      <!-- 3-Column Grid (Strictly Text-Based Cards, NO Images) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Card 1: '#01 FRONTEND' + 'Frontend Autonomous Coding' + '45 min · Zoom' bottom label -->
+        <div class="bg-cyber-card rounded-2xl border border-cyber-border hover:border-neon transition-all duration-300 p-7 flex flex-col justify-between group shadow-lg hover:shadow-neon-card">
+          <div>
+            <!-- Top tag: '#01 FRONTEND' -->
+            <div class="flex items-center justify-between mb-4 font-mono">
+              <span class="text-xs font-bold text-neon bg-neon/10 border border-neon/30 px-3 py-1 rounded tracking-wider uppercase">
+                #01 FRONTEND
+              </span>
+              <span class="text-gray-600 text-xs">// EPISODE 01</span>
+            </div>
+
+            <!-- Title: 'Frontend Autonomous Coding' -->
+            <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors leading-snug mb-3 font-sans">
+              Frontend Autonomous Coding
+            </h3>
+
+            <!-- Short Description -->
+            <p class="text-gray-400 text-sm leading-relaxed mb-6 font-normal font-sans">
+              When cascading UI hydration mismatches and responsive CSS regressions break active checkout flows, <strong>Agent P</strong> parses live AST trees, dynamically patches DOM render cycles, and hot-deploys instant visual corrections without manual coding.
+            </p>
+
+            <!-- Technical Tags (Monospace) -->
+            <div class="flex flex-wrap gap-2 text-[11px] font-mono mb-6">
+              <span class="px-2 py-1 rounded bg-black text-gray-300 border border-cyber-border">AST Parser</span>
+              <span class="px-2 py-1 rounded bg-black text-gray-300 border border-cyber-border">DOM Refactor</span>
+              <span class="px-2 py-1 rounded bg-neon/10 text-neon border border-neon/30">Zero Regression</span>
+            </div>
+          </div>
+
+          <!-- Bottom Neon Green '45 min · Zoom' Label + Action (Monospace) -->
+          <div class="pt-5 border-t border-cyber-border flex items-center justify-between font-mono">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded text-xs font-bold bg-neon text-black shadow-[0_0_10px_#00FF00]">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              45 min · Zoom
+            </span>
+
+            <a href="#waitlist" class="inline-flex items-center gap-1 text-xs font-bold text-neon hover:underline">
+              <span>REGISTER</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2: '#02 MS SQL' + 'MS SQL Database Optimization' + '45 min · Zoom' bottom label -->
+        <div class="bg-cyber-card rounded-2xl border border-cyber-border hover:border-neon transition-all duration-300 p-7 flex flex-col justify-between group shadow-lg hover:shadow-neon-card">
+          <div>
+            <!-- Top tag: '#02 MS SQL' -->
+            <div class="flex items-center justify-between mb-4 font-mono">
+              <span class="text-xs font-bold text-neon bg-neon/10 border border-neon/30 px-3 py-1 rounded tracking-wider uppercase">
+                #02 MS SQL
+              </span>
+              <span class="text-gray-600 text-xs">// EPISODE 02</span>
+            </div>
+
+            <!-- Title: 'MS SQL Database Optimization' -->
+            <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors leading-snug mb-3 font-sans">
+              MS SQL Database Optimization
+            </h3>
+
+            <!-- Short Description -->
+            <p class="text-gray-400 text-sm leading-relaxed mb-6 font-normal font-sans">
+              When exclusive lock escalation stalls high-frequency transaction shards and exhausts query worker threads, <strong>Agent Pe</strong> synthesizes execution plans, generates adaptive indexing schemas, and restores distributed consistency with zero human DBA intervention.
+            </p>
+
+            <!-- Technical Tags (Monospace) -->
+            <div class="flex flex-wrap gap-2 text-[11px] font-mono mb-6">
+              <span class="px-2 py-1 rounded bg-black text-gray-300 border border-cyber-border">Query Plans</span>
+              <span class="px-2 py-1 rounded bg-black text-gray-300 border border-cyber-border">Lock Resolver</span>
+              <span class="px-2 py-1 rounded bg-neon/10 text-neon border border-neon/30">Auto Shard Healing</span>
+            </div>
+          </div>
+
+          <!-- Bottom Neon Green '45 min · Zoom' Label + Action (Monospace) -->
+          <div class="pt-5 border-t border-cyber-border flex items-center justify-between font-mono">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded text-xs font-bold bg-neon text-black shadow-[0_0_10px_#00FF00]">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              45 min · Zoom
+            </span>
+
+            <a href="#waitlist" class="inline-flex items-center gap-1 text-xs font-bold text-neon hover:underline">
+              <span>REGISTER</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3: '#03 SEC-OPS' + 'Automated Threat Hunting' + '45 min · Zoom' bottom label -->
+        <div class="bg-cyber-card rounded-2xl border border-cyber-border hover:border-neon transition-all duration-300 p-7 flex flex-col justify-between group shadow-lg hover:shadow-neon-card">
+          <div>
+            <!-- Top tag: '#03 SEC-OPS' -->
+            <div class="flex items-center justify-between mb-4 font-mono">
+              <span class="text-xs font-bold text-neon bg-neon/10 border border-neon/30 px-3 py-1 rounded tracking-wider uppercase">
+                #03 SEC-OPS
+              </span>
+              <span class="text-gray-600 text-xs">// EPISODE 03</span>
+            </div>
+
+            <!-- Title: 'Automated Threat Hunting' -->
+            <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors leading-snug mb-3 font-sans">
+              Automated Threat Hunting
+            </h3>
+
+            <!-- Short Description -->
+            <p class="text-gray-400 text-sm leading-relaxed mb-6 font-normal font-sans">
+              Confronted by suspicious container breakout attempts and kernel syscall anomalies, <strong>Agent Perry</strong> activates real-time eBPF probes, cordons compromised Kubernetes pods, and establishes a zero-trust network perimeter before data exfiltration occurs.
+            </p>
+
+            <!-- Technical Tags (Monospace) -->
+            <div class="flex flex-wrap gap-2 text-[11px] font-mono mb-6">
+              <span class="px-2 py-1 rounded bg-black text-gray-300 border border-cyber-border">eBPF Telemetry</span>
+              <span class="px-2 py-1 rounded bg-black text-gray-300 border border-cyber-border">Pod Cordon</span>
+              <span class="px-2 py-1 rounded bg-neon/10 text-neon border border-neon/30">Zero-Trust Guard</span>
+            </div>
+          </div>
+
+          <!-- Bottom Neon Green '45 min · Zoom' Label + Action (Monospace) -->
+          <div class="pt-5 border-t border-cyber-border flex items-center justify-between font-mono">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded text-xs font-bold bg-neon text-black shadow-[0_0_10px_#00FF00]">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              45 min · Zoom
+            </span>
+
+            <a href="#waitlist" class="inline-flex items-center gap-1 text-xs font-bold text-neon hover:underline">
+              <span>REGISTER</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. Functional Waitlist Section -->
+  <section id="waitlist" class="py-24 bg-black relative border-t border-cyber-border overflow-hidden">
+    <!-- Ambient Neon Cyber Glow -->
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-neon/10 blur-[150px] rounded-full pointer-events-none -z-10"></div>
+
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Dark-Themed Form Container with Subtle Border & Neon Glow -->
+      <div class="bg-cyber-card rounded-3xl p-8 sm:p-12 border border-cyber-border hover:border-neon/50 transition-all duration-300 shadow-2xl relative">
+        
+        <!-- Header badge & titles -->
+        <div class="text-center max-w-xl mx-auto mb-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-neon/10 border border-neon/30 text-neon font-mono text-xs font-bold uppercase tracking-widest mb-4">
+            <span class="w-2 h-2 rounded-full bg-neon animate-ping"></span>
+            <span>PRIORITY ACCESS LIST // LIVE ZOOM</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-sans mb-4">
+            Join the Waitlist
+          </h2>
+          <p class="text-gray-300 text-sm sm:text-base leading-relaxed font-sans font-normal">
+            The Zoom link will be sent to your inbox 48 hours before each new episode goes live. If you miss a session, you'll receive the recording link. You will strictly receive emails regarding this series only.
+          </p>
+        </div>
+
+        <!-- Form -->
+        <form id="waitlist-form" onsubmit="handleWaitlistSubmit(event)" class="space-y-5 font-sans">
+          
+          <!-- Full Name & Email Address -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="full-name" class="block text-xs font-mono font-bold text-gray-300 uppercase tracking-wider mb-2">
+                Full Name
+              </label>
+              <input 
+                type="text" 
+                id="full-name" 
+                name="fullName"
+                required 
+                placeholder="Alex Mercer"
+                class="w-full px-4 py-3.5 rounded-xl bg-black border border-cyber-border text-white placeholder-gray-600 focus:outline-none focus:border-neon focus:ring-1 focus:ring-neon text-sm font-sans transition-all duration-200"
+              >
+            </div>
+            <div>
+              <label for="email-address" class="block text-xs font-mono font-bold text-gray-300 uppercase tracking-wider mb-2">
+                Email Address
+              </label>
+              <input 
+                type="email" 
+                id="email-address" 
+                name="email"
+                required 
+                placeholder="alex@enterprise.com"
+                class="w-full px-4 py-3.5 rounded-xl bg-black border border-cyber-border text-white placeholder-gray-600 focus:outline-none focus:border-neon focus:ring-1 focus:ring-neon text-sm font-sans transition-all duration-200"
+              >
+            </div>
+          </div>
+
+          <!-- Company & Role / Department -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="company" class="block text-xs font-mono font-bold text-gray-300 uppercase tracking-wider mb-2">
+                Company
+              </label>
+              <input 
+                type="text" 
+                id="company" 
+                name="company"
+                required 
+                placeholder="Acme Corp / Stealth Startup"
+                class="w-full px-4 py-3.5 rounded-xl bg-black border border-cyber-border text-white placeholder-gray-600 focus:outline-none focus:border-neon focus:ring-1 focus:ring-neon text-sm font-sans transition-all duration-200"
+              >
+            </div>
+            <div>
+              <label for="role-department" class="block text-xs font-mono font-bold text-gray-300 uppercase tracking-wider mb-2">
+                Role / Department
+              </label>
+              <input 
+                type="text" 
+                id="role-department" 
+                name="role"
+                required 
+                placeholder="Senior DevOps Engineer / SRE Lead"
+                class="w-full px-4 py-3.5 rounded-xl bg-black border border-cyber-border text-white placeholder-gray-600 focus:outline-none focus:border-neon focus:ring-1 focus:ring-neon text-sm font-sans transition-all duration-200"
+              >
+            </div>
+          </div>
+
+          <!-- Submit Button: Full width, glowing neon green background, black bold text saying "Join the Waitlist" -->
+          <div class="pt-3">
+            <button 
+              type="submit" 
+              id="waitlist-submit-btn"
+              class="w-full py-4 px-6 rounded-xl bg-[#00FF00] text-black font-bold font-mono text-base uppercase tracking-wider shadow-[0_0_20px_rgba(0,255,0,0.4)] hover:shadow-[0_0_35px_rgba(0,255,0,0.7)] hover:bg-white active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2"
+            >
+              <span>Join the Waitlist</span>
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Small footer text below button -->
+          <p class="text-center text-xs text-gray-400 font-sans leading-relaxed pt-2">
+            Your email is used strictly for this series. Unsubscribe anytime. Your data is never shared with third parties.
+          </p>
+
+        </form>
+
+        <!-- Dynamic Success Confirmation Toast -->
+        <div id="waitlist-success-message" class="hidden text-center py-8 space-y-4 font-sans">
+          <div class="w-14 h-14 bg-neon/20 text-neon rounded-full flex items-center justify-center mx-auto text-2xl border border-neon font-bold shadow-neon-sm">
+            ✓
+          </div>
+          <h3 class="text-2xl font-bold text-white">ACCESS CONFIRMED</h3>
+          <p class="text-gray-300 text-sm leading-relaxed max-w-md mx-auto">
+            You've been added to the priority waitlist. Calendar invites and private Zoom links will arrive 48 hours prior to broadcast.
+          </p>
+          <button onclick="resetWaitlistForm()" class="text-xs text-neon font-mono underline hover:text-white pt-2">
+            Register another attendee
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive Form Handling Script -->
+  <script>
+    function handleWaitlistSubmit(event) {
+      event.preventDefault();
+      const form = document.getElementById('waitlist-form');
+      const successDiv = document.getElementById('waitlist-success-message');
+      const btn = document.getElementById('waitlist-submit-btn');
+      
+      btn.innerHTML = `
+        <svg class="animate-spin -ml-1 mr-2 h-5 w-5 text-black inline-block" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <span>TRANSMITTING...</span>
+      `;
+      btn.disabled = true;
+
+      setTimeout(() => {
+        form.classList.add('hidden');
+        successDiv.classList.remove('hidden');
+      }, 500);
+    }
+
+    function resetWaitlistForm() {
+      const form = document.getElementById('waitlist-form');
+      const successDiv = document.getElementById('waitlist-success-message');
+      const btn = document.getElementById('waitlist-submit-btn');
+      
+      form.reset();
+      btn.disabled = false;
+      btn.innerHTML = `
+        <span>Join the Waitlist</span>
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+        </svg>
+      `;
+      
+      successDiv.classList.add('hidden');
+      form.classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>
