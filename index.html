@@ -6,10 +6,10 @@
   <title>Agents on Shift | Sooezy Academy</title>
   <meta name="description" content="Sooezy Academy presents Agents on Shift - A high-tech cyber operations masterclass where autonomous AI agents resolve live production crises in real-time.">
 
-  <!-- Google Fonts: Space Grotesk (Modern Cyber-Tech Headings) & JetBrains Mono (Technical Tags/Code) -->
+  <!-- Google Fonts: Space Grotesk, Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -68,37 +68,93 @@
       );
       background-size: 100% 4px;
     }
+
+    /* Link Sweep Hover Effect */
+    .link-sweep {
+      background-image: linear-gradient(#00ff47, #00ff47);
+      background-position: 0 100%;
+      background-repeat: no-repeat;
+      background-size: 0% 1.5px;
+      transition: background-size .35s cubic-bezier(.22,1,.36,1);
+    }
+    .link-sweep:hover {
+      background-size: 100% 1.5px;
+    }
+
+    /* Terminal Mode Global Typography Override */
+    html[data-edition="terminal"],
+    html[data-edition="terminal"] body,
+    html[data-edition="terminal"] input,
+    html[data-edition="terminal"] button,
+    html[data-edition="terminal"] a,
+    html[data-edition="terminal"] h1,
+    html[data-edition="terminal"] h2,
+    html[data-edition="terminal"] h3,
+    html[data-edition="terminal"] h4,
+    html[data-edition="terminal"] p,
+    html[data-edition="terminal"] span {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    }
   </style>
 </head>
 <body class="bg-black text-white font-sans antialiased min-h-screen selection:bg-neon selection:text-black scanlines flex flex-col">
 
-  <!-- 1. Navbar -->
-  <header class="w-full flex items-center justify-between px-6 py-4 border-b border-white/10 bg-black sticky top-0 z-50 backdrop-blur-md bg-black/90">
-    
-    <!-- 1. SOL KISIM: Logo (Asla küçülmemesi için shrink-0) -->
-    <a href="https://sooezy.academy/" class="shrink-0 focus:outline-none inline-block cursor-pointer relative z-10">
-      <img src="./assets/logo.png" alt="sooezy.academy" style="height: 65px; width: auto;" class="object-contain hover:opacity-80 transition-opacity duration-300 cursor-pointer pointer-events-auto">
-    </a>
-
-    <!-- 2. ORTA KISIM: Menü Linkleri -->
-    <nav class="hidden lg:flex items-center gap-8 text-sm font-mono text-gray-300">
-      <a href="#hero-section" class="hover:text-white transition-colors">OVERVIEW</a>
-      <a href="#episode-archive" class="hover:text-white transition-colors">EPISODES</a>
-    </nav>
-
-    <!-- 3. SAĞ KISIM: Durum Bildirimi ve Buton -->
-    <div class="flex items-center gap-4 shrink-0">
-      <!-- Node Status -->
-      <span class="hidden md:flex items-center gap-2 text-xs font-mono text-[#00FF00] border border-[#00FF00]/40 px-3 py-1.5 rounded bg-[#00FF00]/10">
-        <span class="w-2 h-2 rounded-full bg-[#00FF00] animate-pulse"></span>
-        NODE.STATUS: LIVE_BROADCAST
-      </span>
-      <!-- Join Waitlist Butonu (pointing to #waitlist) -->
-      <a href="#waitlist" class="bg-[#00FF00] text-black font-bold font-mono px-6 py-2.5 rounded shadow-[0_0_15px_rgba(0,255,0,0.3)] hover:shadow-[0_0_25px_rgba(0,255,0,0.6)] transition-all">
-        JOIN WAITLIST →
+  <!-- 1. Navbar (Full-width alignment matching live sooezy.academy with dynamic scroll border) -->
+  <header id="site-header" class="w-full border-b border-transparent bg-transparent sticky top-0 z-[80] transition-all duration-300">
+    <div class="w-full flex items-center justify-between gap-4 py-4 px-3 sm:px-5 lg:px-8">
+      
+      <!-- 1. SOL KISIM: Logo (Prominent Classic Logo & Terminal Text) -->
+      <a href="https://sooezy.academy/" class="shrink-0 flex items-center gap-2.5 focus:outline-none cursor-pointer relative z-10" aria-label="Sooezy Academy — home">
+        <!-- Prominent Classic Logo Image (Expanded dimensions matching live site) -->
+        <div id="logo-classic" class="flex items-center">
+          <img src="./assets/logo.png" alt="Sooezy Academy" style="height: 68px; width: auto;" class="object-contain hover:opacity-85 transition-opacity duration-300">
+        </div>
+        <!-- Terminal Edition Logo Text (Large Prominent Typography) -->
+        <span id="logo-terminal" class="hidden font-mono text-lg sm:text-xl font-bold text-[#00ff47] tracking-tight hover:opacity-80 transition-opacity">
+          sooezy@academy:~$
+        </span>
       </a>
-    </div>
 
+      <!-- 2. ORTA KISIM: Menü Linkleri (Exact gap-7, Inter font, 14px text-sm, dynamic ./ in terminal mode) -->
+      <nav id="main-nav" aria-label="Main" class="hidden items-center gap-7 lg:flex font-['Inter'] text-sm tracking-normal">
+        <a href="https://sooezy.academy/bootcamps" class="nav-item glitch-hover link-sweep text-sm text-[#9ca3af] transition-colors duration-200 hover:text-white" data-classic="Bootcamps" data-terminal="./bootcamps">
+          Bootcamps
+        </a>
+        <a href="https://catalog.sooezy.academy" target="_blank" rel="noopener noreferrer" class="nav-item glitch-hover link-sweep text-sm text-[#9ca3af] transition-colors duration-200 hover:text-white" data-classic="Catalog" data-terminal="./catalog">
+          Catalog
+        </a>
+        <!-- Active Item: Webinars (Plain Neon Green text, no borders/outlines/backgrounds) -->
+        <a href="#webinars" aria-current="page" class="nav-item glitch-hover link-sweep text-sm text-[#00ff47] font-medium transition-colors duration-200" data-classic="Webinars" data-terminal="./webinars">
+          Webinars
+        </a>
+        <a href="https://sooezy.academy/community" class="nav-item glitch-hover link-sweep text-sm text-[#9ca3af] transition-colors duration-200 hover:text-white" data-classic="Community" data-terminal="./community">
+          Community
+        </a>
+        <a href="https://sooezy.academy/roadmap" class="nav-item glitch-hover link-sweep text-sm text-[#9ca3af] transition-colors duration-200 hover:text-white" data-classic="Roadmap" data-terminal="./roadmap">
+          Roadmap
+        </a>
+        <a href="https://sooezy.academy/contact" class="nav-item glitch-hover link-sweep text-sm text-[#9ca3af] transition-colors duration-200 hover:text-white" data-classic="Contact" data-terminal="./contact">
+          Contact
+        </a>
+      </nav>
+
+      <!-- 3. SAĞ KISIM: Terminal Toggle Butonu ve Solid Neon CTA Butonu -->
+      <div class="flex items-center gap-3 shrink-0">
+        <!-- Terminal Mode Toggle Outline Button -->
+        <button id="terminal-toggle-btn" type="button" aria-label="Switch between Terminal and Classic mode" title="Switch Edition" class="group flex h-9 items-center gap-2 border px-3 font-mono text-xs transition-all duration-300 rounded-full border-white/20 text-[#9ca3af] hover:border-white hover:text-white bg-transparent cursor-pointer">
+          <span aria-hidden="true">⌘</span>
+          <span id="terminal-btn-label" class="hidden md:inline">terminal</span>
+        </button>
+
+        <!-- Solid Neon Green CTA Button -->
+        <a href="#waitlist" class="prompt-hover group relative inline-flex items-center justify-center gap-2 font-medium transition-colors duration-200 select-none !px-5 !py-2.5 text-sm tracking-tight rounded-full bg-[#00ff47] text-black hover:bg-[#66ff8f] shadow-[0_0_20px_rgba(0,255,71,0.25)]">
+          <span class="inline-flex items-center gap-2 transition-transform duration-300 ease-out font-['Inter']">
+            <span aria-hidden="true">&gt;</span>Join Waitlist
+          </span>
+        </a>
+      </div>
+
+    </div>
   </header>
 
   <!-- 2. Hero Section (2 Columns) -->
@@ -618,8 +674,71 @@
     </div>
   </section>
 
-  <!-- Interactive Form Handling Script -->
+  <!-- Interactive Scripts: Header Scroll, Terminal Toggle, & Form Handling -->
   <script>
+    // 1. Dynamic Scroll Effect: Add border and background when scrolled down
+    const siteHeader = document.getElementById('site-header');
+    function updateHeaderScroll() {
+      if (window.scrollY > 0) {
+        siteHeader.classList.add('border-white/10', 'bg-[#0a0a0a]/95', 'backdrop-blur-md');
+        siteHeader.classList.remove('border-transparent', 'bg-transparent');
+      } else {
+        siteHeader.classList.remove('border-white/10', 'bg-[#0a0a0a]/95', 'backdrop-blur-md');
+        siteHeader.classList.add('border-transparent', 'bg-transparent');
+      }
+    }
+    window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+    updateHeaderScroll();
+
+    // 2. Terminal Mode Toggle Functionality
+    const terminalToggleBtn = document.getElementById('terminal-toggle-btn');
+    const terminalBtnLabel = document.getElementById('terminal-btn-label');
+    const logoClassic = document.getElementById('logo-classic');
+    const logoTerminal = document.getElementById('logo-terminal');
+    const navLinks = document.querySelectorAll('#main-nav .nav-item');
+
+    function setEdition(edition) {
+      const isTerminal = edition === 'terminal';
+      document.documentElement.setAttribute('data-edition', edition);
+      try {
+        localStorage.setItem('sooezy-edition', edition);
+      } catch (e) {}
+
+      if (isTerminal) {
+        if (logoClassic) logoClassic.classList.add('hidden');
+        if (logoTerminal) logoTerminal.classList.remove('hidden');
+        if (terminalBtnLabel) terminalBtnLabel.textContent = 'classic';
+        navLinks.forEach(link => {
+          const terminalText = link.getAttribute('data-terminal');
+          if (terminalText) link.textContent = terminalText;
+        });
+      } else {
+        if (logoClassic) logoClassic.classList.remove('hidden');
+        if (logoTerminal) logoTerminal.classList.add('hidden');
+        if (terminalBtnLabel) terminalBtnLabel.textContent = 'terminal';
+        navLinks.forEach(link => {
+          const classicText = link.getAttribute('data-classic');
+          if (classicText) link.textContent = classicText;
+        });
+      }
+    }
+
+    // Load initial edition from storage or default to classic
+    let initialEdition = 'classic';
+    try {
+      initialEdition = localStorage.getItem('sooezy-edition') || 'classic';
+    } catch (e) {}
+    setEdition(initialEdition);
+
+    if (terminalToggleBtn) {
+      terminalToggleBtn.addEventListener('click', () => {
+        const currentEdition = document.documentElement.getAttribute('data-edition') || 'classic';
+        const targetEdition = currentEdition === 'classic' ? 'terminal' : 'classic';
+        setEdition(targetEdition);
+      });
+    }
+
+    // 3. Waitlist Form Handler
     function handleWaitlistSubmit(event) {
       event.preventDefault();
       const form = document.getElementById('waitlist-form');
