@@ -95,6 +95,27 @@
     html[data-edition="terminal"] span {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
     }
+
+    /* Hero Agent Perry Slide-Down Animation */
+    @keyframes perrySlideDown {
+      0% {
+        transform: translateY(-100%);
+      }
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    .hero-perry-animate {
+      animation: perrySlideDown 3.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      will-change: transform;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-perry-animate {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body class="bg-black text-white font-sans antialiased min-h-screen selection:bg-neon selection:text-black scanlines flex flex-col">
@@ -304,7 +325,7 @@
 
         <!-- RIGHT COLUMN: ONLY the raw standalone image (NO card, NO border, NO frame) -->
         <div class="lg:col-span-5 flex items-center justify-center">
-          <img src="./assets/ajanPerry.png" alt="Agent Perry" class="w-full max-w-md mx-auto object-contain">
+          <img src="./assets/ajanPerry.png" alt="Agent Perry" class="w-full max-w-md mx-auto object-contain hero-perry-animate">
         </div>
 
       </div>
