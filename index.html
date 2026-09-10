@@ -404,8 +404,8 @@
         </p>
       </div>
 
-      <!-- 2-Column Grid Centered (Strictly Text-Based Cards, NO Images) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+      <!-- 3-Column Grid (Strictly Text-Based Cards, NO Images) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
         <!-- Card 1: '#01 FRONTEND' + 'Frontend Autonomous Coding' + '45 min · Zoom' bottom label -->
         <div class="bg-cyber-card rounded-2xl border border-cyber-border hover:border-neon transition-all duration-300 p-7 flex flex-col justify-between group shadow-lg hover:shadow-neon-card">
@@ -478,6 +478,51 @@
               <span class="px-2 py-1 rounded bg-black text-gray-300 border border-cyber-border">Autonomous Agents</span>
               <span class="px-2 py-1 rounded bg-black text-gray-300 border border-cyber-border">LLMs</span>
               <span class="px-2 py-1 rounded bg-neon/10 text-neon border border-neon/30">Multi-Agent</span>
+            </div>
+          </div>
+
+          <!-- Bottom Neon Green '45 min · Zoom' Label + Action (Monospace) -->
+          <div class="pt-5 border-t border-cyber-border flex items-center justify-between font-mono">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded text-xs font-bold bg-neon text-black shadow-[0_0_10px_#00FF00]">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              45 min · Zoom
+            </span>
+
+            <a href="#waitlist" class="inline-flex items-center gap-1 text-xs font-bold text-neon hover:underline">
+              <span>REGISTER</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3: '#03 COMING SOON' + 'Next-Gen Agent Scenarios' + '45 min · Zoom' bottom label -->
+        <div class="bg-cyber-card rounded-2xl border border-cyber-border hover:border-neon transition-all duration-300 p-7 flex flex-col justify-between group shadow-lg hover:shadow-neon-card">
+          <div>
+            <!-- Top tag: '#03 COMING SOON' -->
+            <div class="flex items-center justify-between mb-4 font-mono">
+              <span class="text-xs font-bold text-neon bg-neon/10 border border-neon/30 px-3 py-1 rounded tracking-wider uppercase">
+                #03 COMING SOON
+              </span>
+              <span class="text-gray-600 text-xs">// EPISODE 03</span>
+            </div>
+
+            <!-- Title: 'Next-Gen Agent Scenarios' -->
+            <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors leading-snug mb-3 font-sans">
+              Next-Gen Agent Scenarios
+            </h3>
+
+            <!-- Short Description -->
+            <p class="text-gray-400 text-sm leading-relaxed mb-6 font-normal font-sans">
+              Our next broadcast exploring new developments, advanced agent architectures, and various use cases in the Agentic AI ecosystem will be announced very soon. Stay tuned!
+            </p>
+
+            <!-- Technical Tags (Monospace) -->
+            <div class="flex flex-wrap gap-2 text-[11px] font-mono mb-6">
+              <span class="px-2 py-1 rounded bg-black text-gray-300 border border-cyber-border">?</span>
+              <span class="px-2 py-1 rounded bg-black text-gray-300 border border-cyber-border">Stay Tuned</span>
+              <span class="px-2 py-1 rounded bg-neon/10 text-neon border border-neon/30">?</span>
             </div>
           </div>
 
@@ -595,6 +640,50 @@
             </div>
           </div>
 
+          <!-- Row 3: Select Webinars (Multiple-Choice) -->
+          <div>
+            <label class="block text-xs font-mono font-bold text-gray-300 uppercase tracking-wider mb-2">
+              SELECT WEBINARS
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- Option 1: Turkish Intro -->
+              <label for="webinar-tr" class="flex items-center gap-3 px-4 py-3.5 rounded-xl bg-black border border-cyber-border hover:border-neon/50 cursor-pointer transition-all duration-200 group">
+                <input 
+                  type="checkbox" 
+                  id="webinar-tr" 
+                  name="webinars" 
+                  value="Agentic AI Sooezy Bootcamp Sezon 2 (TÜRKÇE TANITIM)" 
+                  class="w-4 h-4 rounded bg-black border-cyber-border text-neon accent-[#00FF00] focus:ring-neon focus:ring-offset-black cursor-pointer shrink-0"
+                >
+                <span class="text-sm text-gray-300 group-hover:text-white font-sans select-none transition-colors">
+                  Agentic AI Sooezy Bootcamp Sezon 2 (TÜRKÇE TANITIM)
+                </span>
+              </label>
+
+              <!-- Option 2: English Intro -->
+              <label for="webinar-en" class="flex items-center gap-3 px-4 py-3.5 rounded-xl bg-black border border-cyber-border hover:border-neon/50 cursor-pointer transition-all duration-200 group">
+                <input 
+                  type="checkbox" 
+                  id="webinar-en" 
+                  name="webinars" 
+                  value="Agentic AI Sooezy Bootcamp Season 2 (ENGLISH INTRO)" 
+                  class="w-4 h-4 rounded bg-black border-cyber-border text-neon accent-[#00FF00] focus:ring-neon focus:ring-offset-black cursor-pointer shrink-0"
+                >
+                <span class="text-sm text-gray-300 group-hover:text-white font-sans select-none transition-colors">
+                  Agentic AI Sooezy Bootcamp Season 2 (ENGLISH INTRO)
+                </span>
+              </label>
+            </div>
+
+            <!-- Validation Error Message (Dark Theme / Cyber Aesthetic) -->
+            <div id="webinars-error-msg" class="hidden text-xs font-mono text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-2.5 mt-3 flex items-center gap-2">
+              <svg class="w-4 h-4 shrink-0 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+              </svg>
+              <span>Please select at least one webinar to continue.</span>
+            </div>
+          </div>
+
           <!-- Submit Button: Solid Neon Green with Black Text -->
           <div class="pt-3">
             <button 
@@ -706,6 +795,23 @@
       const companyValue = companyInput ? companyInput.value.trim() : '';
       const roleValue = roleInput ? roleInput.value.trim() : '';
 
+      // Validate mandatory webinar selection
+      const webinarCheckboxes = form ? form.querySelectorAll('input[name="webinars"]') : [];
+      const webinarsErrorMsg = document.getElementById('webinars-error-msg');
+      const hasWebinarSelected = Array.from(webinarCheckboxes).some(cb => cb.checked);
+
+      if (!hasWebinarSelected) {
+        if (webinarsErrorMsg) {
+          webinarsErrorMsg.classList.remove('hidden');
+        }
+        if (webinarCheckboxes[0]) {
+          webinarCheckboxes[0].setCustomValidity('Please select at least one webinar.');
+          webinarCheckboxes[0].reportValidity();
+          webinarCheckboxes[0].focus();
+        }
+        return;
+      }
+
       if (!emailValue) return;
 
       // Loading state
@@ -775,6 +881,46 @@
         btn.disabled = false;
         btn.innerHTML = originalBtnHtml;
       }
+    }
+
+    // 4. Webinar Selection Validation Logic (Mandatory Selection)
+    const waitlistForm = document.getElementById('contact-waitlist-form');
+    const webinarCheckboxes = waitlistForm ? waitlistForm.querySelectorAll('input[name="webinars"]') : [];
+    const webinarsErrorMsg = document.getElementById('webinars-error-msg');
+
+    function syncWebinarValidation() {
+      const anyChecked = Array.from(webinarCheckboxes).some(cb => cb.checked);
+      if (webinarCheckboxes[0]) {
+        if (anyChecked) {
+          webinarCheckboxes[0].setCustomValidity('');
+          if (webinarsErrorMsg) webinarsErrorMsg.classList.add('hidden');
+        } else {
+          webinarCheckboxes[0].setCustomValidity('Please select at least one webinar.');
+        }
+      }
+      return anyChecked;
+    }
+
+    if (webinarCheckboxes.length > 0) {
+      // Initialize constraint validation
+      syncWebinarValidation();
+
+      webinarCheckboxes.forEach(cb => {
+        cb.addEventListener('change', syncWebinarValidation);
+      });
+
+      webinarCheckboxes[0].addEventListener('invalid', () => {
+        if (webinarsErrorMsg) webinarsErrorMsg.classList.remove('hidden');
+      });
+    }
+
+    if (waitlistForm) {
+      waitlistForm.addEventListener('reset', () => {
+        setTimeout(() => {
+          syncWebinarValidation();
+          if (webinarsErrorMsg) webinarsErrorMsg.classList.add('hidden');
+        }, 0);
+      });
     }
   </script>
 
